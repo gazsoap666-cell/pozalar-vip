@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jinsiy Fantazia — VIP</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root{
+    --wine:#140a0d; --wine2:#241016; --card:#1e1015; --card2:#170c10;
+    --cream:#f5eee8; --muted:#966f7d; --rose:#e0a3a3; --rose2:#c98a8a;
+    --gold:#d4af82;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--wine);color:var(--cream);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;}
+  body{min-height:100vh;padding:24px 18px 140px;
+    background:radial-gradient(130% 70% at 50% -8%, #3c1721 0%, #1c0d12 45%, #140a0d 100%);}
+  .brand{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .logo{width:82px;height:82px;border-radius:50%;border:2px solid rgba(224,163,163,.5);
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;font-size:38px;color:var(--gold);background:rgba(40,18,24,.85);
+    box-shadow:0 0 36px rgba(224,163,163,.12)}
+  h1{font-size:20px;letter-spacing:.08em;margin-top:10px}
+  .sub{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.14em}
+  .eyebrow{font-size:10.5px;letter-spacing:.24em;color:var(--rose);text-transform:uppercase;
+    margin:24px 4px 10px;display:flex;align-items:center;gap:8px}
+  .eyebrow::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#44202b,transparent)}
+  .today{position:relative;border-radius:22px;padding:20px;overflow:hidden;
+    background:linear-gradient(160deg,#3a1620 0%,#241016 55%,#1a0d12 100%);
+    border:1px solid #4a222d;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .today::before{content:"";position:absolute;inset:-40% -20% auto auto;width:240px;height:240px;
+    background:radial-gradient(circle,rgba(224,163,163,.22),transparent 65%);filter:blur(4px)}
+  .today .k{font-size:10px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+  .today h2{font-family:Georgia,serif;font-size:27px;margin-top:8px;line-height:1.15}
+  .today p{font-size:13.5px;line-height:1.65;color:#cdbcc0;margin-top:8px}
+  .today .go{margin-top:14px;display:inline-block;font-size:12px;color:#2a1016;
+    background:var(--rose);padding:8px 14px;border-radius:999px;font-weight:700}
+  .lockrow{display:flex;gap:10px;margin-top:12px}
+  .lock{flex:1;height:74px;border-radius:16px;border:1px dashed #3d1e28;
+    background:linear-gradient(180deg,#1c0f13,#150a0e);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:4px;color:#7c5563;font-size:11px;letter-spacing:.1em}
+  .lock b{font-size:18px;color:#8e5f6f}
+  .perks{margin-top:6px;display:flex;flex-direction:column;gap:8px}
+  .perk{display:flex;gap:10px;align-items:center;font-size:14px;color:#e9dfd8}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--rose);flex:0 0 7px}
+  .perk small{color:var(--muted)}
+  .plan{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+    border:1px solid #3f1d27;border-radius:20px;padding:16px 18px;margin-top:10px;cursor:pointer}
+  .plan.sel{border-color:var(--gold);box-shadow:0 0 0 1px rgba(212,175,130,.3) inset}
+  .plan .name{font-size:17px;font-weight:700}
+  .plan .desc{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .plan .price{font-size:19px;font-weight:700;color:var(--gold);white-space:nowrap}
+  .badge{display:inline-block;margin-top:8px;background:var(--rose);color:#2a1016;
+    font-size:9.5px;font-weight:800;letter-spacing:.1em;padding:4px 10px;border-radius:999px}
+  .sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(20,10,13,0),rgba(20,10,13,.96) 30%);
+    display:flex;gap:10px;align-items:center}
+  .sticky .info{flex:1;font-size:11px;color:var(--muted)}
+  .sticky .info b{display:block;font-size:16px;color:var(--cream)}
+  .cta{flex:0 0 auto;border:0;border-radius:16px;padding:15px 22px;background:var(--rose);
+    color:#2a1016;font-size:15px;font-weight:800}
+  .hint{font-size:11px;color:var(--muted);text-align:center;margin-top:10px}
+  .foot{margin-top:26px;font-size:10px;letter-spacing:.18em;color:#65434e;text-align:center;text-transform:uppercase}
+</style>
+</head>
+<body>
+  <div class="brand">
+    <div class="logo">J</div>
+    <h1>JINSIY FANTAZIA</h1>
+    <div class="sub">VIP · 365 POZA</div>
+  </div>
+
+  <div class="eyebrow">Bepul namuna</div>
+  <div class="today">
+    <div class="k">BUGUNGI POZA · 1-KUN</div>
+    <h2>Quchoqlash</h2>
+    <p>Yotoqda bir-biringizga qarab o'tirasiz. U oyoqlarini belingizga uraydi, siz uni quchoqlaysiz. Sekin, sokin...</p>
+    <span class="go">Bugun sinab ko'ring</span>
+  </div>
+  <div class="lockrow">
+    <div class="lock"><b>🔒</b><span>2-KUN</span></div>
+    <div class="lock"><b>🔒</b><span>3-KUN</span></div>
+    <div class="lock"><b>🔒</b><span>4-KUN</span></div>
+  </div>
+
+  <div class="eyebrow">VIPda nima bor</div>
+  <div class="perks">
+    <div class="perk"><span class="dot"></span><span><b>365 poza</b> <small>— har kun yangi bittasi</small></span></div>
+    <div class="perk"><span class="dot"></span><span><b>To'liq tavsif</b> <small>— qadam-baqadam</small></span></div>
+    <div class="perk"><span class="dot"></span><span><b>Er-xotin uchun maslahatlar</b></span></div>
+    <div class="perk"><span class="dot"></span><span><b>Yopiq videolar</b></span></div>
+  </div>
+
+  <div class="eyebrow">Tariflar</div>
+  <div class="plan sel" id="p1">
+    <div>
+      <div class="name">1 oylik</div>
+      <div class="desc">Barcha 365 poza + har kuni yangisi</div>
+      <div class="badge">BIRINCHI 20 KISHIGA · KEYIN 60 000</div>
+    </div>
+    <div class="price">45 000</div>
+  </div>
+  <div class="plan" id="p2">
+    <div>
+      <div class="name">Umrbod</div>
+      <div class="desc">1 oylikdan keyin faqat 35 000 qo'shimcha</div>
+    </div>
+    <div class="price">80 000</div>
+  </div>
+
+  <div class="eyebrow">Kafolat</div>
+  <div class="perks">
+    <div class="perk"><span class="dot"></span><span><b>2 kunlik kafolat</b> <small>— yoqmasa, pulni qaytaramiz</small></span></div>
+    <div class="perk"><span class="dot"></span><span><b>Kirish 2 daqiqada</b> <small>— to'lovdan keyin</small></span></div>
+  </div>
+
+  <div class="foot">Jinsiy Fantazia · VIP · 18+</div>
+
+  <div class="sticky">
+    <div class="info"><b id="stPrice">45 000 so'm</b><span id="stName">1 oylik</span></div>
+    <button class="cta" id="buy">Sotib olish</button>
+  </div>
+
+<script>
+  const tg = window.Telegram ? window.Telegram.WebApp : null;
+  if (tg) { tg.ready(); tg.expand(); tg.setBackgroundColor('#140a0d'); tg.setHeaderColor('#140a0d'); }
+
+  const CONTACT = 'sevaaaaaaz';
+  const PLANS = {
+    m1:   { title: '1 oylik', price: '45 000 so\'m', text: 'KARTA 1 oylik tarif' },
+    life: { title: 'Umrbod',  price: '80 000 so\'m', text: 'KARTA umrbod tarif' }
+  };
+  let plan = 'm1';
+  const p1 = document.getElementById('p1');
+  const p2 = document.getElementById('p2');
+  const stPrice = document.getElementById('stPrice');
+  const stName = document.getElementById('stName');
+  const buy = document.getElementById('buy');
+
+  function pick(k){
+    plan = k;
+    p1.classList.toggle('sel', k === 'm1');
+    p2.classList.toggle('sel', k === 'life');
+    stPrice.textContent = PLANS[k].price;
+    stName.textContent = PLANS[k].title;
+  }
+  p1.onclick = () => pick('m1');
+  p2.onclick = () => pick('life');
+  pick('m1');
+
+  buy.onclick = () => {
+    const url = `https://t.me/${CONTACT}?text=${encodeURIComponent(PLANS[plan].text)}`;
+    if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+    else window.open(url, '_blank');
+  };
+</script>
+</body>
+</html>
